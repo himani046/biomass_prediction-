@@ -25,7 +25,7 @@ $('search-scenes').addEventListener('click', searchSentinelScenes);
 async function searchSentinelScenes() {
   if (!selected) return;
   const btn = $('search-scenes'); btn.disabled = true; btn.textContent = 'Searching catalogue…';
-  $('scene-status').textContent = 'Querying Element 84 Earth Search STAC for real Sentinel-2 L2A acquisitions within 5 km and the last 90 days.';
+  $('scene-status').textContent = 'Querying Element 84 Earth Search STAC for real Sentinel-2 L2A acquisitions inside a small coordinate bounding box and the last 90 days.';
   $('scene-results').innerHTML = '';
   const d = 0.045, bbox = [selected.lng-d, selected.lat-d, selected.lng+d, selected.lat+d];
   const body = { collections: ['sentinel-2-l2a'], bbox, datetime: new Date(Date.now()-90*86400000).toISOString()+'/'+new Date().toISOString(), limit: 8, sortby: [{ field: 'properties.datetime', direction: 'desc' }] };
