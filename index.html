@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarbonFusion AI — Forest Biomass & Carbon Intelligence Platform</title>
+  <meta name="description" content="AI-powered forest biomass and carbon intelligence platform fusing NASA GEDI LiDAR and Sentinel-2 satellite imagery with calibrated uncertainty quantification.">
+  <meta name="theme-color" content="#071F20">
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23071F20'/%3E%3Cpath d='M16 5L5 11l11 6 11-6-11-6z' fill='none' stroke='%2364CBA5' stroke-width='2'/%3E%3Cpath d='M5 21l11 6 11-6' fill='none' stroke='%23159875' stroke-width='2'/%3E%3C/svg%3E">
+
+  <!-- Critical Intro Styles: hide dashboard chrome before first paint while intro plays -->
+  <style>
+    body.intro-active { overflow: hidden !important; background-color: #071F20 !important; }
+    body.intro-active #sidebar-mount,
+    body.intro-active #topbar-mount,
+    body.intro-active .hero-reveal-target,
+    body.intro-active .page-non-hero-hide {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  </style>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            carbon: {
+              950: '#040E0D',
+              900: '#071F20',
+              850: '#0B2927',
+              800: '#0E3632',
+              700: '#10483B',
+              600: '#156B58',
+              500: '#159875',
+              400: '#2EC299',
+              300: '#64CBA5',
+              200: '#8EE0C2',
+              100: '#B5F0D7',
+              50: '#E6F9F1',
+            },
+            satellite: {
+              cyan: '#38BDF8',
+              amber: '#F59E0B',
+              glow: '#10B981',
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+            display: ['Outfit', 'Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            'glow-sm': '0 0 15px -3px rgba(21, 152, 117, 0.25)',
+            'glow': '0 0 25px -2px rgba(21, 152, 117, 0.35)',
+            'glow-lg': '0 0 40px -2px rgba(100, 203, 165, 0.4)',
+            'inner-glow': 'inset 0 1px 1px 0 rgba(181, 240, 215, 0.15)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="./src/styles/main.css">
+</head>
+<body class="bg-[#071F20] text-white min-h-screen selection:bg-carbon-500 selection:text-white">
+
+  <!-- Synchronous Pre-Paint Session Intro Guard (one intro per browsing session via sessionStorage) -->
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var seen = sessionStorage.getItem('carbonFusionIntroPlayed') === 'true';
+        var force = params.get('intro') === '1';
+        if (force || !seen) {
+          document.body.classList.add('intro-active');
+          var preloader = document.createElement('div');
+          preloader.id = 'cinematic-intro-root';
+          preloader.style.cssText = 'position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 48%, #071F20 0%, #041213 55%, #020809 100%);display:flex;align-items:center;justify-content:center;';
+          preloader.innerHTML = '<div style="text-align:center;font-family:Outfit,system-ui,sans-serif;color:#B5F0D7;letter-spacing:0.15em;font-size:13px;">INITIALIZING PLANETARY TELEMETRY…</div>';
+          document.body.appendChild(preloader);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Multi-Page Dashboard Application Shell -->
+  <div id="app-shell" class="min-h-screen flex bg-[#071F20] dark:bg-[#071F20] light:bg-[#f4f9f6]">
+    <!-- Fixed Left Sidebar -->
+    <aside id="sidebar-mount"></aside>
+
+    <!-- Main Content Workspace (Right of Sidebar) -->
+    <div class="flex-1 lg:pl-64 min-h-screen flex flex-col min-w-0">
+      <div id="topbar-mount"></div>
+      <main id="page-outlet" class="flex-1 p-4 sm:p-6 lg:p-7"></main>
+    </div>
+  </div>
+
+  <!-- Main ES Module Script -->
+  <script type="module" src="./src/main.js"></script>
+
+</body>
+</html>

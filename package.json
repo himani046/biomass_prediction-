@@ -1,0 +1,29 @@
+{
+  "name": "carbon-fusion-ai",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Uncertainty-Aware Forest Biomass and Carbon Intelligence Platform",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "climate-tech",
+    "forest-biomass",
+    "carbon-intelligence",
+    "nasa-gedi",
+    "sentinel-2",
+    "uncertainty-quantification",
+    "conformal-prediction"
+  ],
+  "author": "CarbonFusion AI Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^3.4.19",
+    "vite": "^8.4.0"
+  }
+}
