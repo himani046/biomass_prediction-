@@ -1,112 +1,48 @@
-# CarbonFusion AI — Uncertainty-Aware Forest Biomass and Carbon Intelligence
+# CarbonFusion AI — Global Forest Explorer
 
-> **Planetary AI Climate-Tech Platform** fusing spaceborne NASA GEDI LiDAR and Copernicus Sentinel-2 multi-spectral satellite imagery with spatially held-out machine learning and calibrated conformal uncertainty estimation.
+This repository now includes a global satellite-map explorer with a live Sentinel-2 catalogue query. It intentionally does **not** fabricate AGBD predictions.
 
----
+## Run locally
 
-## 🌲 Visual Design Identity
-
-Engineered with a **dark forest-green, premium command-center aesthetic**:
-- **Deep Forest Green**: `#061D1C` / `#040E0D`
-- **Dark Teal**: `#0B2927` / `#0E3632`
-- **Emerald Green**: `#10483B`
-- **Vivid Emerald**: `#159875`
-- **Soft Mint Green**: `#64CBA5`
-- **Light Mint Glow**: `#B5F0D7`
-- **Subtle Cyan Accents**: `#38BDF8`
-- **Working Light Mode**: Crisp white/off-white background (`#F4F9F6`) with dark forest green typography and emerald borders.
-
----
-
-## 🚀 Key Platform Capabilities
-
-### 1. Interactive 3D Earth & Satellite Observation Hero
-- **Three.js WebGL 3D Globe**: Procedurally textured with rainforest chlorophyll concentrations and geospatial grids.
-- **Atmospheric Glow & Fresnel Rim**: Glowing green outer envelope (`#159875`).
-- **Active Orbiting Satellites**: 
-  - **NASA GEDI**: ISS 51.6° inclination orbit with active conical scanning laser beam.
-  - **Sentinel-2 MSI**: Sun-synchronous polar orbit constellation.
-- **Global Biome Hubs & Arcs**: Connecting Amazon, Congo, Pacific Northwest, Western Ghats, and Boreal Taiga with bezier geospatial arcs.
-- **Interaction**: Drag to rotate, hover biome markers to inspect real-time canopy height and biomass density.
-- **Automatic Fallback**: Includes high-performance 2D Canvas Hologram fallback.
-
-### 2. Spatially Held-Out Machine Learning Benchmarks
-- **Spatial Autocorrelation Guard**: Eliminates the common remote sensing fallacy where random cross-validation artificially inflates $R^2$ due to neighboring pixel leakage.
-- **True Spatial Generalization**: Spatially held-out $R^2 = 0.742$ across $>50\text{ km}$ buffer blocks.
-- **Multi-Sensor Feature Ranking**: GEDI RH98 vertical height (38.4%), Sentinel-2 Red Edge chlorophyll (21.6%), GEDI RH50 (14.2%), and NDVI/EVI (11.5%).
-
-### 3. Geospatial Observation Explorer (GIS Console)
-- **Interactive Multi-Layer Map**:
-  - `[x] GEDI LiDAR Footprints`: Individual 25m footprint shots along satellite tracks.
-  - `[x] Biomass Density Heatmap`: Continuous raster aboveground biomass density (AGBD Mg/ha).
-  - `[x] Sentinel-2 NDVI`: Near-infrared false color chlorophyll layer.
-  - `[x] Uncertainty Bounds Mask`: Visualizing high-confidence vs high-uncertainty terrain.
-- **Footprint Inspector**: Click any footprint to inspect Shot ID, Lat/Lon, RH98 Canopy Height, Predicted AGBD, 90% Confidence Interval, Beam Sensitivity, and Quality Flag.
-- **Biome Switcher**: Quick jump between Amazon, Congo Basin, Pacific Northwest, Western Ghats, and Boreal Taiga.
-
-### 4. Uncertainty Intelligence & Conformal Prediction
-- **Interactive Confidence Slider**: Real-time interval adjustment across 50%, 60%, 70%, 80%, 90%, 95%, 99% nominal confidence.
-- **Dynamic Prediction Interval Bell Curve**: Visualizes $[q_{lower}, q_{upper}]$ bounds adapting dynamically.
-- **Empirical Coverage Validation**: Validated $91.4\%$ coverage at nominal $90.0\%$ target (+1.4% conservative margin).
-- **Epistemic vs Aleatoric Decomposition**: Separating sensor noise from model out-of-distribution ignorance.
-- **Carbon Market Integrity Floor**: Using conservative lower-bound discounting to prevent over-crediting and greenwashing in carbon registries.
-
----
-
-## 🛠 Project Architecture
-
-```
-Carbon Fusion AI/
-├── index.html                   # HTML5 Entry Point with Tailwind & Three.js CDNs
-├── package.json                 # Project configuration (ES Modules)
-├── tailwind.config.js           # Custom design tokens & emerald color palette
-├── postcss.config.js            # PostCSS configuration
-├── vite.config.js               # Vite bundler configuration
-├── src/
-│   ├── main.js                  # Application state, theme manager, scroll spy
-│   ├── data/
-│   │   └── mockData.js          # Verified scientific mock dataset (clearly marked demo data)
-│   ├── styles/
-│   │   └── main.css             # Glassmorphism, animations, theme transition styles
-│   └── components/
-│       ├── Navbar.js            # Responsive navigation & Working Light/Dark toggle
-│       ├── Hero.js              # High-impact hero section with value proposition
-│       ├── ThreeGlobe.js        # Interactive 3D Earth, satellites, laser scan
-│       ├── KeyStats.js          # 4 Metric Cards with demo badges & sparklines
-│       ├── PlatformOverview.js  # Multi-sensor fusion architecture & 5-step pipeline
-│       ├── GeoExplorer.js       # Interactive GIS map console & Footprint inspector
-│       ├── ModelPerformance.js  # Scatter plot (1:1 line), spatial CV vs random CV
-│       ├── UncertaintyIntelligence.js # Dynamic interval slider & density distribution
-│       ├── ResearchTech.js      # GEDI vs Sentinel-2 comparison & allometry formulas
-│       ├── About.js             # Climate mission, ethics, transparency
-│       └── Footer.js            # Scientific citations, telemetry status, sitemap
-└── README.md
-```
-
----
-
-## 💻 How to Run the Website
-
-### Option 1: Using Python HTTP Server (Zero Install)
 ```bash
-python -m http.server 5173
-```
-Then open `http://localhost:5173` in your browser.
-
-### Option 2: Using Vite
-```bash
-npx vite
-# or
+npm install
 npm run dev
 ```
 
-### Option 3: Direct File Open
-You can also open `index.html` directly in any modern browser (Chrome, Edge, Firefox, Safari).
+Open the Vite URL shown in the terminal.
 
----
+## What works in this frontend
 
-## 🔬 Scientific Data & References
-- **NASA GEDI**: Global Ecosystem Dynamics Investigation (Dubayah et al., Science Advances 2020). Level 2A Elevation & Height Metrics, Level 4A Footprint Biomass.
-- **Copernicus Sentinel-2**: European Space Agency (ESA) Multi-Spectral Instrument (MSI) Level-2A surface reflectance.
-- **Conformal Prediction**: Distribution-free finite-sample predictive inference (Vovk et al., Angelopoulos & Bates).
-- *Notice*: All observational parameters in this demo are reference values designed for hackathon evaluation and clearly labeled.
+- Global Esri World Imagery satellite basemap and OpenStreetMap street basemap.
+- Click-to-select geographic coordinates and browser geolocation.
+- Live STAC search against Element 84 Earth Search for Sentinel-2 L2A items within approximately 5 km of the selected coordinate, over the previous 90 days.
+- Displays returned scene IDs, acquisition timestamps, cloud-cover metadata when available, and scene asset/record links.
+- Research registry for the documented CarbonFusion experiments, with dataset scopes and validation metrics kept separate.
+
+## Scientific data integrity
+
+The map's satellite imagery is a basemap, not a biomass raster. Sentinel-2 catalogue results are scene metadata, not preprocessed model features. The current repository did not contain exported trained model artifacts or a verified inference API. Therefore no pixel-level AGBD prediction or uncertainty layer is presented as live.
+
+### Documented experiment groups
+
+1. Primary GEDI L4A V3 + Sentinel-2 + terrain baseline: Random Forest and XGBoost; 1,263 quality-filtered GEDI footprints; 22 geographic blocks; held-out RF RMSE 32.09 Mg/ha, MAE 24.03 Mg/ha, R² −0.120.
+2. Separate Sentinel-1 VV/VH experiment: Extra Trees spatial CV mean RMSE 30.91 Mg/ha, MAE 23.17 Mg/ha, mean R² −0.040.
+3. Alternative model notebook: CatBoost, Extra Trees, SVR, Gaussian Process Regression and HistGradientBoosting. Results must retain their own dataset/split labels.
+4. Separate public multimodal patch experiment: Sentinel-2 + ALOS PALSAR-2; not pooled with the primary GEDI sample.
+5. Uncertainty: primary split-conformal coverage 88.32% at a nominal 90% target, mean interval width 95.07 Mg/ha; separate geography-pair experiment mean coverage 90.337%, mean width 93.938 Mg/ha.
+
+## To enable real AGBD inference
+
+Export each trained pipeline together with its exact feature schema, preprocessing objects, model version, training dataset identifier and spatial validation report. Deploy a backend inference service. For global operation, also configure authenticated access to the required raster/footprint sources (for example, Google Earth Engine service credentials or an approved public cloud-optimized raster source). Only then should an AGBD prediction or uncertainty layer be enabled.
+
+## Public data references
+
+- [Element 84 Earth Search STAC](https://earth-search.aws.element84.com/v1/)
+- [NASA GEDI data products](https://gedi.umd.edu/data/products/)
+- [GEDI L4A Earth Engine catalogue](https://developers.google.com/earth-engine/datasets/catalog/LARSE_GEDI_GEDI04_A_002)
+- [Copernicus Sentinel-2 SR Harmonized](https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED)
+- [Esri World Imagery](https://www.esri.com/en-us/arcgis/products/arcgis-living-atlas/overview)
+
+## Current scope
+
+This is a working live-imagery and Sentinel-2 catalogue explorer plus a transparent research registry. It is not yet a production global biomass prediction service or carbon accounting system.
