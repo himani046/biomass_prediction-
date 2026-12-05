@@ -7,6 +7,7 @@
  * ThreeGlobe mount/destroy lifecycle, and Light/Dark theme persistence.
  */
 
+import './main.css';
 import { ROUTES, renderSidebar, renderTopbar } from './components/SidebarLayout.js';
 import { renderHomeDashboard } from './components/HomeDashboard.js';
 import { ThreeGlobe } from './components/ThreeGlobe.js';
@@ -62,7 +63,7 @@ export function parseRouteFromHash(rawHash = window.location.hash) {
 class App {
   constructor() {
     this.state = {
-      theme: localStorage.getItem('carbonfusion_theme') || 'dark',
+      theme: localStorage.getItem('carbonfusion_theme') || 'light',
       mobileMenuOpen: false,
       activeRoute: parseRouteFromHash(window.location.hash),
       selectedBiomeId: 'amazon',
