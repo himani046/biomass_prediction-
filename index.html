@@ -1,62 +1,24 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f5f4ec" />
-  <title>CarbonFusion AI | Global Forest Explorer</title>
-  <meta name="description" content="Global forest explorer with live satellite basemaps, real Sentinel-2 scene discovery and transparent biomass model research." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="/src/main.css">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#f4f9f6"/>
+<title>CarbonFusion AI | Forest Biomass & Carbon Intelligence</title>
+<meta name="description" content="Explore forest biomass research, satellite observations, GEDI footprints and uncertainty-aware analysis."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>html,body{margin:0;min-height:100%;background:#f4f9f6}body{font-family:'Plus Jakarta Sans',sans-serif}#app-shell{min-height:100vh}</style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">CF</span><span>CARBONFUSION <b>AI</b><small>GLOBAL FOREST INTELLIGENCE</small></span></a>
-    <nav><a class="active" href="#map-section">Explorer</a><a href="#research">Research & Models</a><a href="#data">Data sources</a></nav>
-    <span class="live-pill"><i></i> DATA-DRIVEN CONSERVATION</span>
-  </header>
-  <main>
-    <section class="intro hero-scene">
-      <div class="hero-copy"><p class="eyebrow">A CLEARER VIEW OF OUR LIVING PLANET</p><h1>Forests are<br><em>our future.</em></h1><p class="lede">Understand forest biomass, explore satellite observations and bring data closer to the decisions that protect our planet.</p><div class="hero-actions"><a class="hero-cta" href="#map-section">Explore the planet <span>↗</span></a><a class="hero-link" href="#research">Discover our research</a></div></div>
-      <div class="hero-bottom"><span>CARBONFUSION AI · GLOBAL FOREST INTELLIGENCE</span><span>SCROLL TO EXPLORE ↓</span></div>
-      <div class="hero-float"><span class="float-kicker">EARTH OBSERVATION</span><b>From satellite signals<br>to forest insight.</b><small>Real observations. Transparent science.</small></div>
-    </section>
-    <section id="map-section" class="map-layout">
-      <div class="map-panel">
-        <div class="map-head"><div><p class="eyebrow">GLOBAL GEOSPATIAL VIEW</p><h2>Live Forest Explorer</h2></div><div class="map-actions"><button id="satellite-btn" class="active">Satellite</button><button id="street-btn">Street</button><button id="locate-btn">My location</button></div></div>
-        <div id="map" aria-label="Interactive global satellite map"></div>
-        <div class="map-legend"><span><i class="legend-sat"></i> Satellite basemap</span><span><i class="legend-pin"></i> Selected coordinate</span><span class="muted">Basemap imagery is not an AGBD prediction layer.</span></div>
-      </div>
-      <aside class="inspector">
-        <p class="eyebrow">LOCATION INSPECTOR</p><h3 id="place-title">Select a forest location</h3><p class="muted">Click anywhere on the map to inspect its coordinates and search the public satellite catalogue.</p>
-        <div class="coord-grid"><div><small>LATITUDE</small><b id="lat">—</b></div><div><small>LONGITUDE</small><b id="lon">—</b></div></div>
-        <button id="search-scenes" class="primary" disabled>Find Sentinel-2 scenes <span>↗</span></button>
-        <div id="scene-status" class="scene-status">Choose a location to search for real satellite acquisitions.</div>
-        <div id="scene-results" class="scene-results"></div>
-        <div class="data-note"><b>Biomass layer status</b><p>GEDI L4A is a sampled footprint product, not a wall-to-wall live biomass map. CarbonFusion model inference is disabled until verified model files and preprocessing pipelines are deployed.</p><a href="https://developers.google.com/earth-engine/datasets/catalog/LARSE_GEDI_GEDI04_A_002" target="_blank" rel="noreferrer">Open GEDI L4A dataset ↗</a></div>
-      </aside>
-    </section>
-    <section id="research" class="research">
-      <div class="section-head"><div><p class="eyebrow">RESEARCH WORKBENCH</p><h2>CarbonFusion model experiments</h2><p class="muted">Experiment results are shown with their dataset scope. A metric record does not mean a deployable model artifact is present.</p></div><span class="tag">VERIFIED EXPERIMENT REGISTRY</span></div>
-      <div class="experiment-grid">
-        <article class="experiment primary-exp"><span class="exp-label">PRIMARY BASELINE · GEDI V3 + SENTINEL-2</span><h3>Optical + terrain regression</h3><div class="metric-row"><div><small>RMSE</small><b>32.09 <small>Mg/ha</small></b></div><div><small>MAE</small><b>24.03 <small>Mg/ha</small></b></div><div><small>HELD-OUT R²</small><b class="negative">−0.120</b></div></div><p>Random Forest baseline. 1,263 quality-controlled GEDI footprints; geographic holdout. Negative R² indicates weak geographic generalisation.</p><span class="state">Metrics documented · model artifact not found in repository</span></article>
-        <article class="experiment"><span class="exp-label">BASELINE COMPARATOR</span><h3>XGBoost</h3><div class="metric-row"><div><small>RMSE</small><b>33.67</b></div><div><small>MAE</small><b>24.71</b></div><div><small>R²</small><b class="negative">−0.233</b></div></div><p>Sentinel-2 optical predictors, same primary geographic evaluation context.</p><span class="state">Metrics documented · artifact unavailable</span></article>
-        <article class="experiment"><span class="exp-label">ALTERNATIVE MODELS</span><h3>Model comparison lab</h3><p>CatBoost · Extra Trees · SVR · Gaussian Process Regression · HistGradientBoosting</p><p>Exploratory comparisons on a separate small optical/terrain experiment. Do not mix with the primary 1,263-footprint baseline.</p><span class="state">Notebook experiment · export required for inference</span></article>
-        <article class="experiment"><span class="exp-label">RADAR EXTENSION · SEPARATE DATASET</span><h3>Sentinel-1 VV / VH</h3><div class="metric-row"><div><small>MEAN RMSE</small><b>30.91</b></div><div><small>MEAN MAE</small><b>23.17</b></div><div><small>MEAN R²</small><b class="negative">−0.040</b></div></div><p>Extra Trees spatial cross-validation on 1,263 GEDI-linked records from a January 2022 radar composite.</p><span class="state">Metrics documented · artifact unavailable</span></article>
-        <article class="experiment"><span class="exp-label">MULTIMODAL PATCH STUDY</span><h3>Sentinel-2 + ALOS PALSAR-2</h3><p>Independent ETH Zurich AGBD patch dataset. Optical-only, radar-only, fusion and pixel-support sensitivity experiments.</p><span class="state">Separate dataset · not pooled with primary baseline</span></article>
-        <article class="experiment"><span class="exp-label">UNCERTAINTY EVALUATION</span><h3>Conformal prediction</h3><div class="metric-row"><div><small>90% TARGET</small><b>88.32%</b></div><div><small>MEAN WIDTH</small><b>95.07</b></div></div><p>Primary baseline split-conformal test coverage and interval width. Separate geography-pair experiment: mean coverage 90.337%, mean width 93.938 Mg/ha.</p><span class="state">Evaluation metrics documented · not a live per-pixel uncertainty service</span></article>
-      </div>
-    </section>
-    <section id="data" class="sources">
-      <div><p class="eyebrow">CONNECTED PUBLIC DATA</p><h2>Real sources, clear provenance</h2></div>
-      <div class="source-list"><a href="https://earth-search.aws.element84.com/v1/" target="_blank" rel="noreferrer"><b>Element 84 Earth Search STAC</b><span>Live Sentinel-2 L2A scene metadata search</span>↗</a><a href="https://www.esri.com/en-us/arcgis/products/arcgis-living-atlas/overview" target="_blank" rel="noreferrer"><b>Esri World Imagery</b><span>Global satellite/aerial imagery basemap</span>↗</a><a href="https://gedi.umd.edu/data/products/" target="_blank" rel="noreferrer"><b>NASA GEDI products</b><span>Footprint AGBD and gridded biomass products</span>↗</a><a href="https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED" target="_blank" rel="noreferrer"><b>Copernicus Sentinel-2</b><span>Surface reflectance dataset documentation</span>↗</a></div>
-      <p class="footnote">Sentinel-2 results are catalogue records, not automatically cloud-free or model-ready inputs. This frontend does not claim live AGBD prediction. A production inference service requires exported model artifacts, exact feature schemas, spatial preprocessing and authenticated access to the relevant raster/footprint data.</p>
-    </section>
-  </main>
-  <footer>CARBONFUSION AI <span>Research prototype · Transparent by design</span></footer>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script type="module" src="/src/main.js"></script>
+<div id="app-shell" class="min-h-screen flex">
+  <aside id="sidebar-mount" class="shrink-0"></aside>
+  <div id="workspace" class="min-w-0 flex-1 flex flex-col">
+    <div id="topbar-mount" class="shrink-0"></div>
+    <main id="page-outlet" class="min-w-0 flex-1 px-4 sm:px-6 lg:px-8 py-5"></main>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script type="module" src="/main.js"></script>
 </body>
 </html>
